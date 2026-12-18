@@ -23,25 +23,25 @@ $(function () {
     document.onkeyup = function (data) {
         if (data.which == 27) {
             // Escape key
-            $.post("https://qb-vehiclekeys/closui", JSON.stringify({ message: null }));
+            $.post("https://ascend-vehiclekeys/closui", JSON.stringify({ message: null }));
             $(".container").hide();
         }
     };
 });
 
 function unlock() {
-    $.post("https://qb-vehiclekeys/unlock", JSON.stringify({}));
+    $.post("https://ascend-vehiclekeys/unlock", JSON.stringify({}));
     $(".container").hide();
 }
 function lock() {
-    $.post("https://qb-vehiclekeys/lock", JSON.stringify({}));
+    $.post("https://ascend-vehiclekeys/lock", JSON.stringify({}));
     $(".container").hide();
 }
 function trunk() {
-    $.post("https://qb-vehiclekeys/trunk", JSON.stringify({}));
+    $.post("https://ascend-vehiclekeys/trunk", JSON.stringify({}));
     $(".container").hide();
 }
 function engine() {
-    $.post("https://qb-vehiclekeys/engine", JSON.stringify({}));
+    $.post("https://ascend-vehiclekeys/engine", JSON.stringify({}));
     $(".container").hide();
 }
