@@ -663,9 +663,18 @@ function CarjackVehicle(target)
             Wait(100)
         end
     end)
+    local function cancelCarjacking()
+        FreezeEntityPosition(vehicle, false)
+        SetVehicleUndriveable(vehicle, false)
+        MakePedFlee(target)
+        isCarjacking = false
+        Wait(Config.DelayBetweenCarjackings)
+        canCarjack = true
+    end
+
     Ascend.Functions.Progressbar('rob_keys', Lang:t('progress.acjack'), Config.CarjackingTime, false, true, {}, {}, {}, {}, function()
         local hasWeapon, weaponHash = GetCurrentPedWeapon(PlayerPedId(), true)
-        if not hasWeapon or not isCarjacking then return end
+        if not hasWeapon or not isCarjacking then return cancelCarjacking() end
 
         local carjackChance
         if Config.CarjackChance[tostring(GetWeapontypeGroup(weaponHash))] then
@@ -702,12 +711,7 @@ function CarjackVehicle(target)
         AttemptPoliceAlert('carjack')
         Wait(Config.DelayBetweenCarjackings)
         canCarjack = true
-    end, function()
-        MakePedFlee(target)
-        isCarjacking = false
-        Wait(Config.DelayBetweenCarjackings)
-        canCarjack = true
-    end)
+    end, cancelCarjacking)
 end
 
 function AttemptPoliceAlert(type)
